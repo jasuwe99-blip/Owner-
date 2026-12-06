@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0878d8">
+<title>Tea Kap | Teakap Milktea Shop Mabalacat</title>
+<style>
+:root{--blue:#0878d8;--deep:#073b75;--sky:#eaf7ff;--yellow:#ffc928;--ink:#171717;--muted:#686868;--line:#dedede;--white:#fff;--green:#08a85d}
+*{box-sizing:border-box}body{margin:0;background:#f4faff;color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;font-weight:750}
+.top{background:linear-gradient(120deg,#0585e8,#0458ad);color:white;padding:16px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:5;box-shadow:0 5px 18px #064b8a2b}
+.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:45px;height:45px;border-radius:14px;background:white;color:var(--blue);display:grid;place-items:center;font-size:25px;font-weight:900;overflow:hidden}.brand-mark img{width:100%;height:100%;object-fit:contain}.hero-banner{display:block;width:100%;height:auto;max-height:360px;object-fit:cover;border-radius:22px;margin-bottom:16px;border:1px solid var(--line)}.asset-preview{display:block;max-width:100%;max-height:180px;object-fit:contain;background:#f4faff;border:1px solid var(--line);border-radius:12px;padding:6px;margin-top:8px}.brand b{display:block;font-size:20px;line-height:1}.brand small{opacity:.88}.top-actions{display:flex;gap:8px}.light{background:#fff;color:var(--blue)}.outline{background:transparent;color:inherit;border:1px solid currentColor}.wrap{max-width:1120px;margin:auto;padding:22px 18px 90px}
+.hero{background:linear-gradient(115deg,#dff4ff,#fff);border:1px solid #cbeaff;border-radius:24px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:15px;overflow:hidden}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.08;margin:0 0 9px;color:var(--deep)}.hero p{margin:0;color:#43627c}.hero .cup{font-size:90px;filter:drop-shadow(0 8px 8px #2377a52b)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px;gap:10px}.section-head h2{margin:0;font-size:21px}.muted{color:var(--muted)}.categories{display:flex;gap:9px;flex-wrap:wrap}.cat{background:white;border:1px solid var(--line);color:var(--deep);padding:10px 16px;border-radius:30px}.cat.active{background:var(--blue);color:white;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.product{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #0c60900a}.photo{height:190px;background:linear-gradient(135deg,#e3f5ff,#f9fcff);display:grid;place-items:center;font-size:64px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.pbody{padding:13px}.pbody h3{margin:0 0 4px;font-size:17px}.desc{font-size:13px;color:var(--muted);min-height:36px}.price{font-weight:900;color:var(--blue);font-size:20px;margin:8px 0}.add{background:var(--blue);color:white;width:100%}.add:disabled{background:#a8bac8;cursor:not-allowed}.sold{font-size:12px;color:#c0392b;font-weight:800}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px 0}.hidden{display:none!important}.admin-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.primary{background:var(--blue);color:white}.danger{background:#fff0f0;color:#b42318}.secondary{background:#e7f4ff;color:var(--deep)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:13px;font-weight:750;color:#3b5870}.field input,.field select,.field textarea{border:1px solid #cbddea;border-radius:10px;padding:11px;background:#fff;color:var(--ink);width:100%}.field textarea{min-height:72px}.actions{display:flex;gap:8px;flex-wrap:wrap}.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding:12px 0}.admin-row:first-child{border-top:0}.admin-left{display:flex;align-items:center;gap:10px}.thumb{width:54px;height:54px;border-radius:10px;background:var(--sky);display:grid;place-items:center;overflow:hidden;font-size:24px}.thumb img{width:100%;height:100%;object-fit:cover}.admin-left b{display:block}.admin-left small{color:var(--muted)}
+.cartbar{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 28px));background:#073b75;color:white;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 10px 30px #00294e55;z-index:6}.cartbar button{background:var(--yellow);color:#3b3100}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{background:#edf6fc;color:#31516d}.tab.active{background:var(--blue);color:white}.pay-card{border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0;background:#f7fcff}.pay-card h4{margin:0 0 8px;color:var(--deep)}.pay-qr{display:block;width:min(100%,340px);height:auto;max-height:440px;object-fit:contain;margin:8px auto;border-radius:10px;background:white}.pay-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.pay-actions a,.pay-actions button{display:inline-block;text-decoration:none;text-align:center}.pay-phone{background:#e8f7ed;color:#126b38}.notice{padding:12px 14px;background:#fff8df;border:1px solid #f3df9a;border-radius:12px;color:#725500;font-size:13px;margin:15px 0}.status{display:inline-block;border-radius:20px;background:#e8f7ed;color:#18743b;padding:4px 9px;font-size:12px;font-weight:800}
+dialog{border:0;border-radius:18px;padding:0;width:min(480px,calc(100% - 25px));box-shadow:0 20px 70px #062c4c55}dialog::backdrop{background:#062c4c88}.modal{padding:20px}.modal h2{margin:0 0 12px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+@media(max-width:600px){.hero{padding:20px}.hero .cup{font-size:65px}.formgrid{grid-template-columns:1fr}.top{padding:12px 14px}.brand b{font-size:17px}.wrap{padding:15px 12px 100px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.photo{height:clamp(145px,42vw,205px)}.pbody{padding:10px}.pbody h3{font-size:15px}.desc{min-height:48px}.price{font-size:18px}}
+
+/* Screenshot-inspired menu manager */
+.menu-manager{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:12px 0 18px;color:#171717}
+.menu-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ddd;background:#fff;position:sticky;top:0;z-index:2}
+.menu-tab{background:#fff;color:#555;border-radius:0;padding:16px 8px;border-bottom:3px solid transparent;font-weight:600}
+.menu-tab.active{color:#075c43;border-bottom-color:#087c5b}
+.menu-filterbar{display:flex;gap:10px;padding:16px;flex-wrap:wrap}
+.menu-filterbar select{border:1px solid #c9c9c9;border-radius:28px;background:#fff;padding:11px 15px;min-width:140px;color:#444}
+.menu-category{padding:8px 16px 12px}
+.menu-category-head{display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:800;padding:12px 0;cursor:pointer}
+.menu-category-items{display:grid;gap:10px}
+.menu-item-row{border:1px solid #d8d8d8;border-radius:20px;padding:12px;display:flex;gap:14px;align-items:center;background:#fff;min-width:0}
+.menu-thumb{width:98px;height:98px;border-radius:16px;background:#f5f5f5;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+.menu-thumb img{width:100%;height:100%;object-fit:cover}
+.menu-item-info{min-width:0;flex:1}
+.menu-item-name{font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#222}
+.menu-item-price{font-size:16px;color:#444;margin-top:2px}
+.dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}.stat-card small{display:block;color:var(--muted)}.stat-card strong{font-size:24px;color:var(--deep)}.owner-account{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.dashboard-stats{grid-template-columns:1fr 1fr}.dashboard-stats .stat-card:last-child{grid-column:1/-1}}
+.menu-item-meta{font-size:12px;color:#9a5145;background:#fff0ed;border:1px solid #f2d3cc;border-radius:9px;padding:5px 9px;display:inline-block;margin-top:8px}
+.availability-switch{position:relative;width:68px;height:38px;border:0;border-radius:30px;padding:0;background:#bfc1c3;flex-shrink:0;transition:background .18s}
+.availability-switch:after{content:"";position:absolute;left:4px;top:4px;width:30px;height:30px;border-radius:50%;background:white;transition:transform .18s;box-shadow:0 1px 3px #0002}
+.availability-switch.on{background:#08ad62}.availability-switch.on:after{transform:translateX(30px)}
+.menu-fab{position:sticky;bottom:12px;display:flex;justify-content:flex-end;padding:8px 14px;z-index:1;pointer-events:none}.menu-fab button{pointer-events:auto;background:#005b43;color:white;border-radius:32px;padding:16px 24px;font-size:20px;box-shadow:0 4px 14px #0002}
+.option-group-card{border:1px solid #ddd;border-radius:16px;padding:14px;margin:10px 0;background:#fff}
+.option-chip{display:inline-block;border-radius:20px;background:#edf7f2;color:#075c43;padding:4px 9px;font-size:12px;margin:4px 4px 0 0}
+.option-choice{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee}
+.option-choice:last-child{border-bottom:0}
+@media(max-width:520px){.menu-item-row{gap:10px;padding:10px}.menu-thumb{width:82px;height:82px}.menu-item-name{font-size:15px}.availability-switch{width:62px;height:35px}.availability-switch:after{width:27px;height:27px}.availability-switch.on:after{transform:translateX(27px)}}
+
+
+/* Customer menu inspired by the reference screenshots */
+.customer-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;margin:18px 0 24px}
+.customer-toolbar select,.customer-toolbar input{height:48px;border:1px solid #cfcfcf;border-radius:28px;background:#fff;padding:0 16px;color:#444;min-width:0;width:100%}
+.customer-toolbar .search-wrap{position:relative;min-width:0}.customer-toolbar .search-wrap input{padding-right:42px}.customer-toolbar .search-wrap:after{content:'⌕';position:absolute;right:15px;top:4px;font-size:27px;color:#555;pointer-events:none}
+.best-seller-heading{font-size:24px;font-weight:850;margin:18px 0 14px}.best-seller-grid .product{border:0;border-radius:18px;box-shadow:none;background:#fff}.best-seller-grid .photo{border-radius:18px;height:clamp(150px,39vw,235px);position:relative}.best-seller-grid .pbody{padding:10px 2px}.best-seller-grid .pbody h3{font-size:16px;font-weight:550;line-height:1.3;min-height:40px}.best-seller-grid .desc{display:none}.best-seller-grid .price{font-size:19px;color:#171717;margin:5px 0 10px}.best-seller-grid .add{width:42px;height:42px;padding:0;border-radius:50%;background:#079b61;font-size:25px;line-height:1;float:right;margin-top:-52px;position:relative;box-shadow:0 2px 5px #0002}.best-seller-grid .product{min-width:0}.best-seller-grid .pbody{min-height:100px}.best-seller-grid .sold{margin-top:12px}
+/* B1G1 category uses the single-row product list from the reference */
+#products.single-list{display:flex;flex-direction:column;gap:0}
+#products.single-list .product{display:flex;align-items:center;gap:14px;border:0;border-bottom:1px solid #e7e7e7;border-radius:0;box-shadow:none;padding:12px 0;background:#fff}
+#products.single-list .photo{width:120px;height:120px;flex:0 0 120px;border-radius:16px}
+#products.single-list .pbody{padding:4px 0;flex:1;min-width:0;position:relative;padding-right:48px}
+#products.single-list .pbody h3{font-size:17px;font-weight:500}
+#products.single-list .desc{min-height:0;margin:3px 0;color:#777}
+#products.single-list .price{font-size:18px;margin:7px 0;color:#171717}
+#products.single-list .add{position:absolute;right:0;bottom:8px;width:42px;height:42px;border-radius:50%;padding:0;background:#079b61;font-size:24px}
+#productOptionsDialog{width:min(560px,calc(100% - 20px));max-height:90vh;overflow:auto}
+#productOptionsDialog .product-detail-photo{width:calc(100% + 40px);margin:-20px -20px 16px;height:230px;object-fit:cover;display:block}
+#productOptionsDialog .product-detail-price{font-size:22px;font-weight:850;color:#d66a20;margin:5px 0 14px}
+#productOptionsContent{max-height:52vh;overflow:auto}
+@media(max-width:520px){#products.single-list .photo{width:100px;height:100px;flex-basis:100px}#products.single-list .product{gap:12px}#products.single-list .pbody h3{font-size:15px}#products.single-list .desc{font-size:12px}#productOptionsDialog .product-detail-photo{height:210px}}
+.menu-section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}.menu-section-title h2{margin:0;font-size:22px}
+@media(max-width:600px){.customer-toolbar{grid-template-columns:minmax(0,1fr) auto;gap:8px}.customer-toolbar select{grid-column:1/-1}.customer-toolbar input{font-size:14px}.best-seller-heading{font-size:23px}.best-seller-grid{gap:12px}.best-seller-grid .pbody h3{font-size:15px}}
+
+</style></head>
+<body>
+<header class="top">
+ <div class="brand"><div class="brand-mark"><img id="shopLogo" src="teakap-logo.webp" alt="Tea Kap logo"></div><div><b>Tea Kap</b><small>Teakap Milktea Shop • Mabalacat</small></div></div>
+ <div class="top-actions"><button class="light" id="cartTop">🛒 <span id="cartCount">0</span></button><button class="outline" id="ownerBtn">Owner</button></div>
+</header>
+<main class="wrap">
+ <section id="shopView">
+  <img id="shopBanner" class="hero-banner" src="teakap-hero-banner.webp" alt="Tea Kap shop banner">
+  <div class="hero"><div><h1>Your favorite merienda,<br>delivered fresh.</h1><p>Milk tea, snacks, combos and more from Teakap.</p></div><div class="cup">🧋🍟</div></div>
+  <div class="customer-toolbar">
+   <select id="customerCategory" aria-label="Choose menu category"><option value="All">Today's Offer</option></select>
+   <div class="search-wrap"><input id="productSearch" type="search" placeholder="Search menu" aria-label="Search menu"></div>
+  </div>
+  <h2 class="best-seller-heading">For You</h2>
+  <div class="grid best-seller-grid" id="bestSellers"></div>
+  <div class="menu-section-title"><h2 id="menuHeading">Today's Offer</h2><span class="muted" id="itemCount"></span></div>
+  <div class="grid" id="products"></div>
+  <section class="panel"><div class="admin-head"><div><h2 style="margin:0">Track your order</h2><small class="muted">Check the latest status of your order</small></div><button class="secondary" id="trackBtn">Track Order</button></div><div id="tracking" class="muted" style="margin-top:10px"></div></section>
+ </section>
+ <section id="adminView" class="hidden">
+  <div class="admin-head"><div><h1 style="margin:0">Owner dashboard</h1><span class="muted">Manage your Teakap menu</span></div><div class="actions"><button class="secondary" id="backShop">View shop</button><button class="danger" id="logout">Log out</button></div></div>
+  <div class="notice"><b>Owner access protected:</b> This dashboard requires an authenticated account listed in the secure owner allow-list. Menu, option-group, and order data are still stored in this browser until cloud data sync is configured.</div>
+  <div class="dashboard-stats"><div class="stat-card"><small>Orders on this device</small><strong id="dashOrders">0</strong></div><div class="stat-card"><small>Products</small><strong id="dashProducts">0</strong></div><div class="stat-card"><small>Sales total on this device</small><strong id="dashSales">₱0.00</strong></div></div><p class="owner-account" id="ownerAccount"></p>
+  <div class="tabs" style="margin:16px 0"><button class="tab active" data-tab="manage">Menu</button><button class="tab" data-tab="orders">Orders</button></div>
+  <div id="manageTab">
+   <div class="panel"><h2 style="margin-top:0">Shop logo & banner</h2><p class="muted">Change the logo beside the Tea Kap name and the large banner above your shop menu. Choose an image, preview it, then save.</p><div class="formgrid"><div class="field"><label for="logoUpload">Shop logo</label><input id="logoUpload" type="file" accept="image/*"><img id="logoPreview" class="asset-preview" src="teakap-logo.webp" alt="Logo preview"></div><div class="field"><label for="bannerUpload">Top banner / timeline image</label><input id="bannerUpload" type="file" accept="image/*"><img id="bannerPreview" class="asset-preview" src="teakap-hero-banner.webp" alt="Banner preview"></div><div class="field full"><button class="primary" id="saveBrandAssets" type="button">Save logo & banner</button><small class="muted">Saved in this browser on this device. For all customers to see new images online, publish the updated image files with the website.</small></div></div></div>
+   <div class="menu-manager">
+    <div class="menu-tabs"><button type="button" class="menu-tab active" id="itemsTab">Items</button><button type="button" class="menu-tab" id="optionGroupsTab">Option Groups</button></div>
+    <section id="itemsPanel">
+     <div class="panel category-manager"><div class="admin-head"><div><h3 style="margin:0">Menu categories</h3><small class="muted">Add, rename, or remove categories</small></div><button type="button" class="primary" id="newCategory">＋ Add category</button></div><div id="categoryManagerList"></div><div id="categoryForm" class="formgrid" hidden style="margin-top:12px"><input type="hidden" id="categoryOldName"><div class="field"><label>Category name</label><input id="categoryName" placeholder="e.g. Fruit Tea" required></div><div class="field" style="justify-content:end"><div class="actions"><button class="primary" type="button" id="saveCategory">Save category</button><button class="secondary" type="button" id="cancelCategory">Cancel</button></div></div></div></div>
+     <div class="menu-filterbar"><select id="itemStatusFilter"><option value="all">Item status · All</option><option value="available">Available</option><option value="unavailable">Unavailable</option></select><select id="itemCategoryFilter"><option value="all">All categories</option></select></div>
+     <div id="menuItemsByCategory"></div>
+     <div class="menu-fab"><button type="button" id="newProduct">＋ Add item</button></div>
+    </section>
+    <section id="optionGroupsPanel" class="hidden" style="padding:14px">
+     <div class="admin-head"><div><h2 style="margin:0">Option Groups</h2><small class="muted">Create milk tea sizes and add-ons, then link them to categories or individual items.</small></div><button class="primary" id="newOptionGroup">＋ Add group</button></div>
+     <div id="optionGroupForm" class="panel" hidden style="margin-top:12px">
+      <h3 id="optionGroupFormTitle">Add option group</h3>
+      <form id="optionGroupEditForm">
+       <input type="hidden" id="optionGroupId">
+       <div class="formgrid">
+        <div class="field"><label>Group name</label><input id="optionGroupName" required placeholder="e.g. Milk Tea Size"></div>
+        <div class="field"><label>Selection type</label><select id="optionGroupType"><option value="single">Choose one (size)</option><option value="multiple">Choose multiple (add-ons)</option></select></div>
+        <div class="field"><label>Apply to</label><select id="optionGroupScope"><option value="category">A whole category</option><option value="products">Selected items only</option></select></div>
+        <div class="field" id="optionGroupCategoryWrap"><label>Category</label><select id="optionGroupCategory"></select></div>
+        <div class="field full hidden" id="optionGroupProductsWrap"><label>Choose items</label><div id="optionGroupProducts" class="formgrid"></div></div>
+        <div class="field"><label><input id="optionGroupRequired" type="checkbox" style="width:auto"> Customer must choose an option</label></div>
+        <div class="field full"><label>Options (one per line: name | extra price)</label><textarea id="optionGroupOptions" rows="5" placeholder="Regular 16oz | 0
+Large 22oz | 30
+Extra pearls | 15"></textarea><small class="muted">Use 0 for no extra charge. Example: Brown sugar pearls | 15</small></div>
+       </div>
+       <div class="actions" style="margin-top:12px"><button class="primary" type="submit">Save option group</button><button class="secondary" type="button" id="cancelOptionGroup">Cancel</button></div>
+      </form>
+     </div>
+     <div id="optionGroupsList"></div>
+    </section>
+   </div>
+   <div class="panel" id="productForm" hidden>
+    <h3 id="formTitle">Add product</h3>
+    <form id="editForm"><input type="hidden" id="editId">
+     <div class="formgrid">
+      <div class="field"><label>Product name</label><input id="name" required placeholder="e.g. Wintermelon Milk Tea"></div>
+      <div class="field"><label>Price (₱)</label><input id="price" type="number" min="0" step="0.01" required placeholder="130"></div>
+      <div class="field"><label>Category</label><select id="category"></select></div>
+      <div class="field"><label>Availability</label><select id="available"><option value="true">Available</option><option value="false">Unavailable</option></select></div><div class="field"><label>Stock quantity (blank = unlimited)</label><input id="stock" type="number" min="0" step="1" placeholder="e.g. 10"></div>
+      <div class="field full"><label>Description</label><textarea id="description" placeholder="Describe your product"></textarea></div>
+      <div class="field full"><label>Product photo</label><input id="photo" type="file" accept="image/*"><small class="muted">Choose a JPG, PNG or WEBP image. Prototype saves it in this browser.</small><div id="preview"></div><button class="secondary" type="button" id="removePhoto" style="margin-top:8px">Remove photo</button></div>
+     </div>
+     <div class="actions" style="margin-top:14px"><button class="primary" type="submit">Save product</button><button class="secondary" type="button" id="cancelForm">Cancel</button></div>
+    </form>
+   </div>
+   <div class="panel" id="adminProducts"></div>
+  </div>
+  <div id="ordersTab" class="hidden"><div class="panel"><h2>Customer orders</h2><div id="orderList" class="muted">No orders yet.</div></div></div>
+ </section>
+</main>
+<div class="cartbar" id="cartBar"><div><b><span id="cartItems">0</span> items</b><small style="display:block;opacity:.8" id="cartTotal">₱0.00</small></div><button id="checkoutBtn">View cart / Checkout →</button></div>
+<dialog id="loginDialog"><div class="modal"><h2>Secure owner sign in</h2><p class="muted">Sign in with the owner email and password created in your Supabase project. Public customer accounts cannot access this dashboard.</p><div class="field"><label>Owner email</label><input id="ownerEmail" type="email" autocomplete="username" placeholder="owner@example.com" required></div><div class="field" style="margin-top:10px"><label>Password</label><input id="ownerPassword" type="password" autocomplete="current-password" placeholder="Enter password" required></div><p id="loginError" class="sold" role="alert"></p><div class="modal-actions"><button class="secondary" id="cancelLogin">Cancel</button><button class="primary" id="login">Sign in</button></div></div></dialog>
+<dialog id="cartDialog"><div class="modal"><h2>Your cart</h2><div id="cartContents"></div><form id="checkoutForm"><h3>Delivery details</h3><div class="formgrid"><div class="field"><label>Customer name</label><input id="customerName" required autocomplete="name"></div><div class="field"><label>Mobile number</label><input id="customerPhone" required type="tel" autocomplete="tel" placeholder="09XXXXXXXXX"></div><div class="field full"><label>Complete delivery address</label><textarea id="customerAddress" placeholder="House number, street, barangay, Mabalacat"></textarea></div>
+<div class="field full"><label>GPS location for rider (optional)</label>
+  <div class="actions">
+    <button class="secondary" type="button" id="getLocationBtn">📍 Use my current location</button>
+    <button class="secondary" type="button" id="copyRiderBtn" disabled>Copy address</button>
+    <a class="secondary" id="openMapLink" href="#" target="_blank" rel="noopener" hidden style="display:inline-block;text-decoration:none;padding:11px 15px;border-radius:12px;font-weight:750">Open in Google Maps</a>
+  </div>
+  <small class="muted" id="locationStatus">Allow location access to pin your delivery point. You can still enter your address manually.</small>
+  <input type="hidden" id="customerLatitude"><input type="hidden" id="customerLongitude">
+</div><div class="field full"><label>Order notes (optional)</label><input id="orderNotes" placeholder="Landmark, sugar/ice preference, etc."></div></div><h3>Payment method</h3><div class="field"><select id="paymentMethod" required><option value="GCash">GCash (Fast Delivery)</option><option value="Maya">Maya (Fast Delivery)</option><option value="COD">COD (Slow Delivery)</option></select></div>
+<div id="paymentDetails">
+ <div class="pay-card" id="gcashDetails"><h4>GCash QR — TEAKAP</h4><img class="pay-qr" src="teakap-gcash-qr.webp" alt="Tea Kap GCash payment QR code"><div class="pay-actions"><a class="secondary" href="teakap-gcash-qr.webp" download="Tea-Kap-GCash-QR.webp">Download GCash QR image</a><button class="pay-phone" type="button" data-copy-phone>Copy 09484886543</button></div></div>
+ <div class="pay-card hidden" id="mayaDetails"><h4>Maya QR — Ruth Garong</h4><img class="pay-qr" src="teakap-maya-qr.webp" alt="Tea Kap Maya payment QR code for Ruth Garong"><div class="pay-actions"><a class="secondary" href="teakap-maya-qr.webp" download="Tea-Kap-Maya-QR.webp">Download Maya QR image</a><button class="pay-phone" type="button" data-copy-phone>Copy 09484886543</button></div><small class="muted">Please check the recipient name shown in Maya before sending payment.</small></div>
+</div>
+<div class="notice" id="paymentNotice">Pay using the official Tea Kap GCash or Maya QR code. You may enter your payment reference number and upload a payment screenshot. These are optional; the shop may verify your payment separately. Do not send money to an unverified account.</div><div id="onlinePaymentFields"><div class="field"><label>Payment reference number</label><input id="paymentReference" placeholder="Enter your GCash/Maya reference number"></div><div class="field" style="margin-top:10px"><label><input id="paymentConfirm" type="checkbox" style="width:auto"> I have sent the payment and the reference number is correct.</label></div>
+<div class="field" style="margin-top:10px"><label for="paymentScreenshot">Upload payment screenshot</label><input id="paymentScreenshot" type="file" accept="image/*"><small class="muted">Upload your GCash or Maya payment confirmation image (max 2 MB).</small><div id="paymentScreenshotPreview"></div></div>
+</div></form><div class="modal-actions"><button class="secondary" id="closeCart" type="button">Continue shopping</button><button class="primary" id="placeOrder" type="button">Submit order</button></div></div></dialog>
+<dialog id="productOptionsDialog"><div class="modal"><img id="productDetailPhoto" class="product-detail-photo" alt="Product photo" hidden><h2 id="productOptionsTitle">Customize your drink</h2><div id="productDetailPrice" class="product-detail-price"></div><div id="productDetailDescription" class="muted"></div><div id="productOptionsContent"></div><div class="modal-actions"><button class="secondary" id="cancelProductOptions" type="button">Cancel</button><button class="primary" id="confirmProductOptions" type="button">Add to cart</button></div></div></dialog>
+
+<dialog id="receiptDialog"><div class="modal"><div id="receiptContent"></div><div class="modal-actions"><button class="secondary" id="closeReceipt">Close</button><button class="primary" id="printReceipt">Print receipt</button></div></div></dialog>
+<dialog id="messageDialog"><div class="modal"><h2 id="messageTitle">Notice</h2><p id="messageBody"></p><div class="modal-actions"><button class="primary" id="messageOk">OK</button></div></div></dialog>
+<footer>Tea Kap • Teakap Milktea Shop, Mabalacat • Website prototype — live ordering and payment verification require deployment and secure backend</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+const seed=[
+{id:101,name:'B1G1 Caramel Macchiato',category:'MilkTea Savers (Buy 1 Get 1)',price:190,description:'Buy 1 Get 1 milk tea saver.',available:true,stock:null,emoji:"🧋",photo:'menu-b1g1-01.webp'},
+{id:102,name:'B1G1 - Wintermelon (Large)',category:'MilkTea Savers (Buy 1 Get 1)',price:190,description:'Buy 1 Get 1 milk tea saver.',available:true,stock:null,emoji:"🧋",photo:'menu-b1g1-02.webp'},
+{id:103,name:'B1G1 Mochaccino',category:'MilkTea Savers (Buy 1 Get 1)',price:190,description:'Buy 1 Get 1 milk tea saver.',available:true,stock:null,emoji:"🧋",photo:'menu-b1g1-03.webp'},
+{id:104,name:'B1G1 Espresso',category:'MilkTea Savers (Buy 1 Get 1)',price:190,description:'Buy 1 Get 1 milk tea saver.',available:true,stock:null,emoji:"🧋",photo:'menu-b1g1-04.webp'},
+{id:105,name:'B1G1 Salted Caramel',category:'MilkTea Savers (Buy 1 Get 1)',price:190,description:'Buy 1 Get 1 milk tea saver.',available:true,stock:null,emoji:"🧋",photo:'menu-b1g1-05.webp'},
+{id:106,name:'B1G1 - Strawberry (Large)',category:'MilkTea Savers (Buy 1 Get 1)',price:190,description:'Buy 1 Get 1 milk tea saver.',available:true,stock:null,emoji:"🧋",photo:'menu-b1g1-06.webp'},
+{id:107,name:'B1G1 - Mango (Large)',category:'MilkTea Savers (Buy 1 Get 1)',price:190,description:'Buy 1 Get 1 milk tea saver.',available:true,stock:null,emoji:"🧋",photo:'menu-b1g1-07.webp'},
+{id:108,name:'B1G1 - Dark Choco (Large)',category:'MilkTea Savers (Buy 1 Get 1)',price:190,description:'Buy 1 Get 1 milk tea saver.',available:true,stock:null,emoji:"🧋",photo:'menu-b1g1-08.webp'},
+{id:109,name:'B1G1 - Red Velvet (Large)',category:'MilkTea Savers (Buy 1 Get 1)',price:190,description:'Buy 1 Get 1 milk tea saver.',available:true,stock:null,emoji:"🧋",photo:'menu-b1g1-09.webp'},
+{id:110,name:'B1G1 - Cookies and Cream',category:'MilkTea Savers (Buy 1 Get 1)',price:190,description:'Buy 1 Get 1 milk tea saver.',available:true,stock:null,emoji:"🧋",photo:'menu-b1g1-10.webp'}
+];
+let ownerSession=false;
+let supabaseClient=null;
+let ownerUser=null;
+const supabaseReady=!!(window.TEAKAP_SUPABASE_URL&&window.TEAKAP_SUPABASE_ANON_KEY&&window.supabase&&!window.TEAKAP_SUPABASE_URL.includes("YOUR-")&&!window.TEAKAP_SUPABASE_ANON_KEY.includes("YOUR_"));
+if(supabaseReady){supabaseClient=window.supabase.createClient(window.TEAKAP_SUPABASE_URL,window.TEAKAP_SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}
+let products=JSON.parse(localStorage.getItem("teakap_products")||"null")||seed;
+// Normalize all B1G1 saver items into the single requested category, including older saved browser data.
+for(const p of products){if(Number(p.id)>=101&&Number(p.id)<=110 || /^B1G1\b/i.test(p.name||"")){p.category="MilkTea Savers (Buy 1 Get 1)"}}
+
+// Import the full screenshot menu once while preserving any owner-created products.
+const legacyDefaults=["Milk Tea","Chicken Popcorn + Fries","Fries (Solo)","Siomai"];
+products=products.filter(p=>!(Number(p.id)>=1&&Number(p.id)<=4&&legacyDefaults.includes(p.name)));
+for(const item of seed){if(!products.some(p=>Number(p.id)===Number(item.id)))products.push(item)}
+localStorage.setItem("teakap_products",JSON.stringify(products));
+let savedCart=JSON.parse(localStorage.getItem("teakap_cart")||"{}");
+let cart=Array.isArray(savedCart)?savedCart:Object.entries(savedCart).filter(([id,qty])=>qty>0).map(([id,qty])=>({lineId:"legacy-"+id+"-"+Date.now(),productId:Number(id),qty:Number(qty),choices:[],extra:0,unitPrice:0}));
+let optionGroups=JSON.parse(localStorage.getItem("teakap_option_groups")||"[]");
+let categories=JSON.parse(localStorage.getItem("teakap_categories")||"null")||[...new Set(products.map(p=>p.category))];
+function allCategories(){return [...new Set([...categories,...products.map(p=>p.category)])]}
+function refreshCategoryControls(){const cats=allCategories();["category","optionGroupCategory"].forEach(id=>{const el=$(id);if(!el)return;const old=el.value;el.innerHTML=cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");if(cats.includes(old))el.value=old});const f=$("itemCategoryFilter"),old=f.value;f.innerHTML='<option value="all">All categories</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");if(cats.includes(old))f.value=old;}
+let pendingProductId=null;
+let orders=JSON.parse(localStorage.getItem("teakap_orders")||"[]");
+let selected="All", currentPhoto="";
+let paymentScreenshotData="";
+let shopLogoData=localStorage.getItem("teakap_shop_logo")||"";
+let shopBannerData=localStorage.getItem("teakap_shop_banner")||"";
+const $=id=>document.getElementById(id);
+function requireOwner(){if(!ownerSession||!ownerUser){alert("Please sign in with an authorized Tea Kap owner account.");return false}return true}
+function updateDashboard(){if($("dashOrders"))$("dashOrders").textContent=orders.length;if($("dashProducts"))$("dashProducts").textContent=products.length;if($("dashSales"))$("dashSales").textContent=money(orders.reduce((n,o)=>n+Number(o.total||0),0));if($("ownerAccount"))$("ownerAccount").textContent=ownerUser?"Signed in as "+ownerUser.email:""}
+async function checkOwnerAccess(user){if(!supabaseClient||!user)return false;const {data,error}=await supabaseClient.from("teakap_owners").select("user_id").eq("user_id",user.id).maybeSingle();if(error){console.error(error);return false}return !!data}
+async function showOwnerDashboard(user){ownerUser=user;ownerSession=true;updateDashboard();$("shopView").classList.add("hidden");$("adminView").classList.remove("hidden");$("cartBar").classList.add("hidden");renderAdminProducts();renderOrders()}
+function showCustomerShop(){ownerSession=false;ownerUser=null;$("adminView").classList.add("hidden");$("shopView").classList.remove("hidden");renderCart()}
+function applyBrandAssets(){let logo=shopLogoData||"teakap-logo.webp",banner=shopBannerData||"teakap-hero-banner.webp";$("shopLogo").src=logo;$("shopBanner").src=banner;if($("logoPreview"))$("logoPreview").src=logo;if($("bannerPreview"))$("bannerPreview").src=banner;}
+function save(){localStorage.setItem("teakap_products",JSON.stringify(products));localStorage.setItem("teakap_cart",JSON.stringify(cart));localStorage.setItem("teakap_option_groups",JSON.stringify(optionGroups));localStorage.setItem("teakap_orders",JSON.stringify(orders))}
+function money(n){return "₱"+Number(n).toFixed(2)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function productQty(id){return cart.filter(x=>Number(x.productId)===Number(id)).reduce((n,x)=>n+x.qty,0)}
+function cartSubtotal(){return cart.reduce((n,x)=>{let p=products.find(p=>Number(p.id)===Number(x.productId));return n+(p?p.price+x.extra:x.unitPrice||0)*x.qty},0)}
+function matchingGroups(p){return optionGroups.filter(g=>g.scope==="category"?g.category===p.category:(g.productIds||[]).map(Number).includes(Number(p.id)))}
+function activeProduct(p){return !!p.available&&(p.stock===null||p.stock===undefined||p.stock>0)}
+function addProductToCart(id,choices=[],extra=0){let p=products.find(x=>Number(x.id)===Number(id));if(!p||!activeProduct(p))return;let qty=productQty(id);if(p.stock!==null&&p.stock!==undefined&&qty>=p.stock){showMessage("Stock limit reached",`Only ${p.stock} ${p.name} left.`);return}let signature=JSON.stringify(choices);let line=cart.find(x=>Number(x.productId)===Number(id)&&JSON.stringify(x.choices||[])===signature);if(line)line.qty++;else cart.push({lineId:"L"+Date.now()+Math.random().toString(16).slice(2,6),productId:Number(id),qty:1,choices,extra});save();renderCart()}
+function openProductOptions(id){let p=products.find(x=>Number(x.id)===Number(id));if(!p)return;let groups=matchingGroups(p);pendingProductId=id;const detailPhoto=$("productDetailPhoto");if(p.photo){detailPhoto.src=p.photo;detailPhoto.hidden=false}else{detailPhoto.hidden=true}$("productOptionsTitle").textContent=p.name;$("productDetailPrice").textContent=money(p.price);$("productDetailDescription").textContent=p.description||"";$("productOptionsContent").innerHTML=groups.map(g=>`<div class="option-group-card"><div class="admin-head"><b>${esc(g.name)} ${g.required?"<span style=\"color:#b33\">*</span>":""}</b><span class="status">${g.type==="single"?"Pick 1":"Optional"}</span></div><div class="muted" style="font-size:12px">${g.type==="single"?"Choose one":"Choose any"}</div>${(g.options||[]).map((o,i)=>`<label class="option-choice"><span><input type="${g.type==="single"?"radio":"checkbox"}" name="og-${g.id}" value="${i}" ${g.required&&g.type==="single"&&i===0?"checked":""} style="width:auto;margin-right:8px">${esc(o.name)}</span><b>${o.price?"+"+money(o.price):"No extra"}</b></label>`).join("")}</div>`).join("")||'<p class="muted">No customization options for this item.</p>';$("confirmProductOptions").textContent="Add to Basket - "+money(p.price);$("productOptionsDialog").showModal()}
+$("cancelProductOptions").onclick=()=>$("productOptionsDialog").close();
+$("confirmProductOptions").onclick=()=>{let p=products.find(x=>Number(x.id)===Number(pendingProductId));if(!p)return;let choices=[],extra=0;for(const g of matchingGroups(p)){let picked=[...document.querySelectorAll(`[name="og-${g.id}"]:checked`)];if(g.required&&!picked.length){showMessage("Choose an option",`Please select an option for ${g.name}.`);return}for(const input of picked){let o=g.options[Number(input.value)];if(o){choices.push({group:g.name,name:o.name,price:o.price});extra+=Number(o.price)||0}}}addProductToCart(p.id,choices,extra);$("productOptionsDialog").close()};
+function photoHTML(p,cls=""){return p.photo?`<img class="${cls}" src="${p.photo}" alt="${esc(p.name)}">`:`<span>${p.emoji||"🧋"}</span>`}
+function renderProductCards(list, targetId, bestSeller=false){
+ const target=$(targetId);
+ target.innerHTML=list.map(p=>`<article class="product"><div class="photo" data-photo="${p.id}" role="button" tabindex="0" aria-label="View ${esc(p.name)}">${photoHTML(p)}</div><div class="pbody"><h3>${esc(p.name)}</h3><div class="desc">${esc(p.description||"")}</div><div class="price">${money(p.price)}</div>${p.available?`<button class="add" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">＋</button>`:`<div class="sold">SOLD OUT</div>`}</div></article>`).join("")||'<p class="muted">No products found.</p>';
+ target.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>openProductOptions(+b.dataset.add));target.querySelectorAll('[data-photo]').forEach(el=>{el.style.cursor="pointer";el.onclick=()=>openProductOptions(+el.dataset.photo);el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openProductOptions(+el.dataset.photo)}}});
+}
+function render(){
+ const cats=["All",...allCategories()];
+ const categorySelect=$("customerCategory");
+ const previous=categorySelect.value;
+ categorySelect.innerHTML="<option value=\"All\">Today\'s Offer</option>"+cats.slice(1).map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+ if(cats.includes(previous))categorySelect.value=previous;else categorySelect.value=selected;
+ selected=categorySelect.value;
+ categorySelect.onchange=()=>{selected=categorySelect.value;render()};
+ const query=($("productSearch")?.value||"").trim().toLowerCase();
+ const available=products.filter(p=>activeProduct(p));
+ const matches=p=>(!query||`${p.name} ${p.description||""} ${p.category}`.toLowerCase().includes(query));
+ const bestSellers=available.slice(0,8).filter(matches);
+ renderProductCards(bestSellers,"bestSellers",true);
+ const shown=available.filter(p=>(selected==="All"||p.category===selected)&&matches(p));
+ $("menuHeading").textContent=selected==="All"?"Today's Offer":selected;
+ $("itemCount").textContent=shown.length+" items";
+ $("products").classList.add("single-list");renderProductCards(shown,"products");
+ renderCart();renderAdminProducts();renderOrders();updateDashboard();
+}
+$("productSearch").addEventListener("input",render);
+
+
+function renderCart(){let count=cart.reduce((n,x)=>n+x.qty,0),total=cartSubtotal();$("cartCount").textContent=count;$("cartItems").textContent=count;$("cartTotal").textContent=money(total);$("cartBar").classList.toggle("hidden",count===0)}
+function renderAdminProducts(){
+ const status=$("itemStatusFilter")?.value||"all",cat=$("itemCategoryFilter")?.value||"all";
+ const cats=allCategories();
+ refreshCategoryControls(); renderCategoryManager();
+ const shown=products.filter(p=>(status==="all"||(status==="available"?activeProduct(p):!activeProduct(p)))&&(cat==="all"||p.category===cat));
+ const grouped=[...new Set(shown.map(p=>p.category))];
+ $("menuItemsByCategory").innerHTML=grouped.map((c,i)=>`<section class="menu-category"><div class="menu-category-head" data-collapse="${esc(c)}">${esc(c)} <span style="color:#075c43">⌃</span></div><div class="menu-category-items" id="cat-${i}">${shown.filter(p=>p.category===c).map(p=>{const active=activeProduct(p),stock=p.stock===null||p.stock===undefined?"Stock not tracked":p.stock===0?"Out of stock":"";return `<div class="menu-item-row"><div class="menu-thumb">${photoHTML(p)}</div><div class="menu-item-info"><div class="menu-item-name">${esc(p.name)}</div><div class="menu-item-price">${money(p.price)}</div>${stock?`<div class="menu-item-meta">${stock}</div>`:""}<div class="muted" style="font-size:11px;margin-top:3px">${p.stock===null||p.stock===undefined?"Unlimited stock":`${p.stock} left`} · ${matchingGroups(p).length} option group(s)</div></div><button type="button" class="availability-switch ${active?"on":""}" role="switch" aria-checked="${active}" aria-label="Toggle ${esc(p.name)}" data-toggle="${p.id}"></button><div style="display:flex;flex-direction:column;gap:5px"><button class="secondary" data-edit="${p.id}">Edit</button><button class="danger" data-del="${p.id}">Delete</button></div></div>`}).join("")}</div></section>`).join("")||'<p class="muted" style="padding:18px">No menu items match this filter.</p>';
+ $("adminProducts").innerHTML="";
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(+b.dataset.edit));
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("Delete this menu item?")){products=products.filter(p=>p.id!==+b.dataset.del);cart=cart.filter(x=>Number(x.productId)!==+b.dataset.del);save();render()}});
+ document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{let p=products.find(x=>x.id===+b.dataset.toggle);if(!p)return;if(!activeProduct(p)&&p.stock===0){showMessage("No stock available","Add a stock quantity greater than zero before turning this item on.");return}p.available=!activeProduct(p);if(!p.available)cart=cart.filter(x=>Number(x.productId)!==p.id);save();render()});
+ document.querySelectorAll("[data-collapse]").forEach(b=>b.onclick=()=>{let body=b.nextElementSibling;body.classList.toggle("hidden");b.querySelector("span").textContent=body.classList.contains("hidden")?"⌄":"⌃"});
+}
+function renderOptionGroups(){const cats=allCategories();refreshCategoryControls();$("optionGroupProducts").innerHTML=products.map(p=>`<label><input type="checkbox" value="${p.id}" class="og-product" style="width:auto"> ${esc(p.name)} <small class="muted">(${esc(p.category)})</small></label>`).join("");$("optionGroupsList").innerHTML=optionGroups.map(g=>{let linked=g.scope==="category"?`Category: ${esc(g.category)}`:(g.productIds||[]).map(id=>products.find(p=>p.id===id)?.name).filter(Boolean).map(esc).join(", ");return `<div class="option-group-card"><div class="admin-head"><div><b>${esc(g.name)}</b><div class="muted" style="font-size:12px">${g.type==="single"?"Choose one":"Multiple add-ons"} · ${g.required?"Required":"Optional"}</div><div style="font-size:12px;color:#666">Linked to: ${linked||"No linked items"}</div></div><div class="actions"><button class="secondary" data-og-edit="${g.id}">Edit</button><button class="danger" data-og-delete="${g.id}">Delete</button></div></div>${(g.options||[]).map(o=>`<span class="option-chip">${esc(o.name)} ${o.price?"+"+money(o.price):""}</span>`).join("")}</div>`}).join("")||'<p class="muted" style="padding:12px">No option groups yet. Add a size group or add-on group.</p>';document.querySelectorAll("[data-og-edit]").forEach(b=>b.onclick=()=>editOptionGroup(b.dataset.ogEdit));document.querySelectorAll("[data-og-delete]").forEach(b=>b.onclick=()=>{if(confirm("Delete this option group?")){optionGroups=optionGroups.filter(g=>String(g.id)!==b.dataset.ogDelete);save();renderOptionGroups()}})}
+function renderCategoryManager(){const host=$("categoryManagerList");if(!host)return;host.innerHTML=allCategories().map(c=>`<div class="admin-row"><b>${esc(c)}</b><span class="muted">${products.filter(p=>p.category===c).length} items</span><div class="actions"><button type="button" class="secondary" data-cat-edit="${esc(c)}">Rename</button><button type="button" class="danger" data-cat-remove="${esc(c)}">Delete</button></div></div>`).join("");document.querySelectorAll("[data-cat-edit]").forEach(b=>b.onclick=()=>{$("categoryOldName").value=b.dataset.catEdit;$("categoryName").value=b.dataset.catEdit;$("categoryForm").hidden=false});document.querySelectorAll("[data-cat-remove]").forEach(b=>b.onclick=()=>{const c=b.dataset.catRemove;if(products.some(p=>p.category===c)){alert("Move or delete all items in this category before deleting it.");return}if(!confirm(`Delete category ${c}?`))return;categories=categories.filter(x=>x!==c);localStorage.setItem("teakap_categories",JSON.stringify(categories));optionGroups=optionGroups.filter(g=>!(g.scope==="category"&&g.category===c));save();render()})}
+$("newCategory").onclick=()=>{$("categoryOldName").value="";$("categoryName").value="";$("categoryForm").hidden=false};$("cancelCategory").onclick=()=>{$("categoryForm").hidden=true};$("saveCategory").onclick=()=>{const name=$("categoryName").value.trim(),old=$("categoryOldName").value;if(!name){alert("Enter a category name.");return}if(allCategories().some(c=>c.toLowerCase()===name.toLowerCase()&&c!==old)){alert("That category already exists.");return}if(old){products.forEach(p=>{if(p.category===old)p.category=name});optionGroups.forEach(g=>{if(g.scope==="category"&&g.category===old)g.category=name});categories=categories.map(c=>c===old?name:c)}else categories.push(name);localStorage.setItem("teakap_categories",JSON.stringify(categories));$("categoryForm").hidden=true;save();render()};
+function resetOptionGroupForm(){$("optionGroupEditForm").reset();$("optionGroupId").value="";$("optionGroupForm").hidden=true}
+function editOptionGroup(id){if(!requireOwner())return;let g=optionGroups.find(x=>String(x.id)===String(id));if(!g)return;$("optionGroupForm").hidden=false;$("optionGroupFormTitle").textContent="Edit option group";$("optionGroupId").value=g.id;$("optionGroupName").value=g.name;$("optionGroupType").value=g.type;$("optionGroupScope").value=g.scope;$("optionGroupCategory").value=g.category||"";$("optionGroupRequired").checked=!!g.required;$("optionGroupOptions").value=(g.options||[]).map(o=>`${o.name} | ${o.price||0}`).join("\n");document.querySelectorAll(".og-product").forEach(x=>x.checked=(g.productIds||[]).map(Number).includes(Number(x.value)));updateOptionScope();$("optionGroupForm").scrollIntoView({behavior:"smooth",block:"start"})}
+function updateOptionScope(){let byProducts=$("optionGroupScope").value==="products";$("optionGroupProductsWrap").classList.toggle("hidden",!byProducts);$("optionGroupCategoryWrap").classList.toggle("hidden",byProducts)}
+$("itemsTab").onclick=()=>{$("itemsTab").classList.add("active");$("optionGroupsTab").classList.remove("active");$("itemsPanel").classList.remove("hidden");$("optionGroupsPanel").classList.add("hidden")};
+$("optionGroupsTab").onclick=()=>{$("optionGroupsTab").classList.add("active");$("itemsTab").classList.remove("active");$("optionGroupsPanel").classList.remove("hidden");$("itemsPanel").classList.add("hidden");renderOptionGroups()};
+$("itemStatusFilter").onchange=()=>renderAdminProducts();$("itemCategoryFilter").onchange=()=>renderAdminProducts();
+$("newOptionGroup").onclick=()=>{if(!requireOwner())return;resetOptionGroupForm();$("optionGroupForm").hidden=false;$("optionGroupFormTitle").textContent="Add option group";renderOptionGroups();$("optionGroupForm").scrollIntoView({behavior:"smooth",block:"start"})};
+$("cancelOptionGroup").onclick=resetOptionGroupForm;$("optionGroupScope").onchange=updateOptionScope;
+$("optionGroupEditForm").onsubmit=e=>{e.preventDefault();if(!requireOwner())return;let id=$("optionGroupId").value;let scope=$("optionGroupScope").value;let options=$("optionGroupOptions").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(s=>{let a=s.split("|");return {name:a[0].trim(),price:Math.max(0,Number((a[1]||"0").trim())||0)}});if(!options.length){showMessage("Add options","Enter at least one option, one per line.");return}let g={id:id||("og"+Date.now()),name:$("optionGroupName").value.trim(),type:$("optionGroupType").value,scope,category:scope==="category"?$("optionGroupCategory").value:null,productIds:scope==="products"?[...document.querySelectorAll(".og-product:checked")].map(x=>Number(x.value)):[],required:$("optionGroupRequired").checked,options};if(scope==="products"&&!g.productIds.length){showMessage("Select items","Choose at least one item to link this option group.");return}if(id)optionGroups=optionGroups.map(x=>String(x.id)===String(id)?g:x);else optionGroups.push(g);save();resetOptionGroupForm();renderOptionGroups();showMessage("Option group saved","Your option group is now linked to the selected category or items.")};
+function renderOrders(){
+ $("orderList").innerHTML=orders.length?orders.map(o=>`<div class="admin-row" style="align-items:flex-start"><div style="flex:1;min-width:220px"><b>${esc(o.code)} — ${esc(o.customerName||"Customer")}</b><small style="display:block">${new Date(o.date).toLocaleString()} · ${o.items.length} products</small><small style="display:block">Items: ${money(o.subtotal??o.total)} · Delivery fee: ${money(Number(o.deliveryFee||0))} · <b>Total: ${money(Number(o.subtotal??o.total)+Number(o.deliveryFee||0))}</b></small><div class="actions" style="margin-top:8px;align-items:end"><label style="font-size:12px;font-weight:700">Optional delivery fee (₱)<input type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="${Number(o.deliveryFee||0)||''}" data-delivery-fee="${esc(o.code)}" style="display:block;width:130px;border:1px solid #cbddea;border-radius:9px;padding:8px;margin-top:4px"></label><button class="secondary" type="button" data-save-delivery-fee="${esc(o.code)}">Save fee</button></div><small style="display:block">${esc(o.customerPhone||"")} · ${esc(o.customerAddress||"")} · ${o.latitude&&o.longitude?`<a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${encodeURIComponent(o.latitude+","+o.longitude)}">Open Google Maps</a>`:"No GPS pin"} · ${esc(o.paymentMethod||"")} ref: ${esc(o.paymentReference||"—")}</small>${o.paymentScreenshot?`<div style="margin-top:10px"><b>Customer payment screenshot</b><br><a href="${o.paymentScreenshot}" target="_blank" rel="noopener"><img src="${o.paymentScreenshot}" alt="Payment screenshot for ${esc(o.code)}" style="display:block;max-width:220px;max-height:220px;object-fit:contain;border:1px solid var(--line);border-radius:10px;margin-top:6px"></a></div>`:`<small class="muted" style="display:block;margin-top:8px">No payment screenshot uploaded</small>`}</div><div class="actions" style="max-width:260px"><span class="status">${esc(o.status)}</span><button class="primary" data-paid="${esc(o.code)}">✓ Paid / Success</button><button class="secondary" data-pending="${esc(o.code)}">Pending / Verifying</button><button class="secondary" data-receipt="${esc(o.code)}">Receipt</button><select data-status="${esc(o.code)}"><option ${o.status==="Payment verification pending"?"selected":""}>Payment verification pending</option><option ${o.status==="Pending payment"?"selected":""}>Pending payment</option><option ${o.status==="Verifying payment"?"selected":""}>Verifying payment</option><option ${o.status==="Paid / Success"?"selected":""}>Paid / Success</option><option ${o.status==="COD — collect on delivery"?"selected":""}>COD — collect on delivery</option><option ${o.status==="Paid / Preparing"?"selected":""}>Paid / Preparing</option><option ${o.status==="Out for delivery"?"selected":""}>Out for delivery</option><option ${o.status==="Completed"?"selected":""}>Completed</option><option ${o.status==="Cancelled"?"selected":""}>Cancelled</option></select></div></div>`).join(""):"No orders yet.";
+ document.querySelectorAll("[data-save-delivery-fee]").forEach(b=>b.onclick=()=>{let o=orders.find(o=>o.code===b.dataset.saveDeliveryFee);let input=document.querySelector(`[data-delivery-fee="${b.dataset.saveDeliveryFee}"]`);if(!o||!input)return;let fee=input.value.trim()===""?0:Number(input.value);if(!Number.isFinite(fee)||fee<0){showMessage("Invalid delivery fee","Enter zero or a positive amount.");return}o.deliveryFee=fee;o.total=Number(o.subtotal??o.total)+fee;save();renderOrders();updateDashboard();showMessage("Delivery fee saved",fee>0?`A ${money(fee)} delivery fee was added to ${o.code}.`:`No delivery fee is charged for ${o.code}.`)});
+ document.querySelectorAll("[data-receipt]").forEach(b=>b.onclick=()=>showReceipt(orders.find(o=>o.code===b.dataset.receipt)));
+ document.querySelectorAll("[data-status]").forEach(x=>x.onchange=()=>{let o=orders.find(o=>o.code===x.dataset.status);if(o){o.status=x.value;save();renderOrders()}});
+ document.querySelectorAll("[data-paid]").forEach(b=>b.onclick=()=>{let o=orders.find(o=>o.code===b.dataset.paid);if(o){o.status="Paid / Success";save();renderOrders()}});
+ document.querySelectorAll("[data-pending]").forEach(b=>b.onclick=()=>{let o=orders.find(o=>o.code===b.dataset.pending);if(o){o.status="Pending / Verifying";save();renderOrders()}});
+}
+function editProduct(id){if(!requireOwner())return;let p=products.find(x=>x.id===id);$("productForm").hidden=false;$("formTitle").textContent="Edit product";$("editId").value=p.id;$("name").value=p.name;$("price").value=p.price;$("category").value=p.category;$("available").value=String(p.available);$("stock").value=p.stock===null||p.stock===undefined?"":p.stock;$("description").value=p.description||"";currentPhoto=p.photo||"";$("preview").innerHTML=currentPhoto?`<img src="${currentPhoto}" style="width:100px;border-radius:10px;margin-top:8px">`:"";window.scrollTo({top:0,behavior:"smooth"})}
+function resetForm(){$("editForm").reset();$("editId").value="";$("stock").value="";currentPhoto="";$("preview").innerHTML="";$("productForm").hidden=true}
+$("newProduct").onclick=()=>{if(!requireOwner())return;refreshCategoryControls();resetForm();$("productForm").hidden=false;$("formTitle").textContent="Add product";window.scrollTo({top:0,behavior:"smooth"})};
+$("cancelForm").onclick=resetForm;
+$("removePhoto").onclick=()=>{currentPhoto="";$("photo").value="";$("preview").innerHTML="<span class=\"muted\">No product photo</span>"};
+$("photo").onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>1500000){alert("For this browser demo, please choose an image under 1.5 MB.");e.target.value="";return}let r=new FileReader();r.onload=()=>{currentPhoto=r.result;$("preview").innerHTML=`<img src="${currentPhoto}" style="width:100px;border-radius:10px;margin-top:8px">`};r.readAsDataURL(f)};
+$("editForm").onsubmit=e=>{e.preventDefault();if(!requireOwner())return;let id=+$("editId").value;let old=products.find(p=>p.id===id);let stockText=$("stock").value.trim();let stock=stockText===""?null:Math.max(0,Math.floor(Number(stockText)));let available=$("available").value==="true"&&stock!==0;let p={id:id||Date.now(),name:$("name").value.trim(),price:+$("price").value,category:$("category").value,available,stock,description:$("description").value.trim(),photo:currentPhoto,emoji:old?.emoji||"🧋"};if(id)products=products.map(x=>x.id===id?p:x);else products.unshift(p);if(!categories.includes(p.category))categories.push(p.category);localStorage.setItem("teakap_categories",JSON.stringify(categories));save();resetForm();render();alert("Product saved in this browser.")};
+$("ownerBtn").onclick=()=>{if(!supabaseReady){showMessage("Owner login not configured","Add your Supabase project URL and anon key to supabase-config.js, then run the setup SQL. No demo PIN is enabled.");return}$("loginError").textContent="";$("loginDialog").showModal()};$("cancelLogin").onclick=()=>$("loginDialog").close();
+$("login").onclick=async()=>{if(!supabaseReady){$("loginError").textContent="Owner authentication is not configured yet.";return}const email=$("ownerEmail").value.trim(),password=$("ownerPassword").value;if(!email||!password){$("loginError").textContent="Enter your owner email and password.";return}const btn=$("login");btn.disabled=true;btn.textContent="Signing in…";$("loginError").textContent="";try{const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;const allowed=await checkOwnerAccess(data.user);if(!allowed){await supabaseClient.auth.signOut();throw new Error("This account is not on the Tea Kap owner allow-list. Ask the project owner to authorize it.")}await showOwnerDashboard(data.user);$("loginDialog").close();$("ownerPassword").value=""}catch(e){$("loginError").textContent=e.message||"Sign-in failed. Please try again."}finally{btn.disabled=false;btn.textContent="Sign in"}};
+$("logout").onclick=async()=>{if(supabaseClient)await supabaseClient.auth.signOut();resetForm();resetOptionGroupForm();showCustomerShop()};$("backShop").onclick=()=>{if(!requireOwner())return;$("adminView").classList.add("hidden");$("shopView").classList.remove("hidden");renderCart()};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));$("manageTab").classList.toggle("hidden",b.dataset.tab!=="manage");$("ordersTab").classList.toggle("hidden",b.dataset.tab!=="orders")});
+$("cartTop").onclick=$("checkoutBtn").onclick=()=>openCart();
+function openCart(){updatePaymentDetails();let lines=cart.filter(line=>products.some(p=>Number(p.id)===Number(line.productId)));let subtotal=cartSubtotal();$("cartContents").innerHTML=lines.length?lines.map(line=>{let p=products.find(p=>Number(p.id)===Number(line.productId));return `<div class="admin-row"><div style="flex:1"><b>${esc(p.name)}</b><small style="display:block">${money(p.price+(line.extra||0))} each${line.choices?.length?" · "+line.choices.map(c=>esc(c.group+": "+c.name)).join(", "):""}</small></div><div class="actions"><button class="secondary" data-minus="${line.lineId}">−</button><b>${line.qty}</b><button class="secondary" data-plus="${line.lineId}">＋</button></div></div>`}).join("")+`<p style="text-align:right;margin:6px 0"><strong>Order total: ${money(subtotal)}</strong></p>`:"Your cart is empty.";document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>{let line=cart.find(x=>x.lineId===b.dataset.minus);if(line){line.qty--;if(line.qty<=0)cart=cart.filter(x=>x!==line)}save();render();openCart()});document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>{let line=cart.find(x=>x.lineId===b.dataset.plus),p=line&&products.find(p=>Number(p.id)===Number(line.productId));if(!line||!p)return;if(p.stock!==null&&p.stock!==undefined&&productQty(p.id)>=p.stock){showMessage("Stock limit reached",`Only ${p.stock} ${p.name} left.`);return}line.qty++;save();render();openCart()});$("cartDialog").showModal()}
+$("closeCart").onclick=()=>$("cartDialog").close();
+function updatePaymentDetails(){const method=$("paymentMethod").value;const isCOD=method==="COD";const isMaya=method==="Maya";$("gcashDetails").classList.toggle("hidden",isMaya||isCOD);$("mayaDetails").classList.toggle("hidden",!isMaya);$("onlinePaymentFields").classList.toggle("hidden",isCOD);$("paymentReference").required=false;$("paymentConfirm").required=false;$("paymentScreenshot").required=false;$("paymentNotice").innerHTML=isCOD?"<b>Cash on Delivery selected.</b> Pay in cash when your order arrives. COD orders use the slow-delivery option.":"Pay using the official Tea Kap "+method+" QR code. You may enter your payment reference number and upload a payment screenshot. These are optional; the shop may verify your payment separately. Do not send money to an unverified account."}
+$("paymentMethod").onchange=updatePaymentDetails;
+
+$("paymentScreenshot").onchange=e=>{
+ const f=e.target.files&&e.target.files[0];paymentScreenshotData="";
+ $("paymentScreenshotPreview").innerHTML="";
+ if(!f)return;
+ if(!f.type.startsWith("image/")){showMessage("Invalid file","Please upload an image file.");e.target.value="";return}
+ if(f.size>2*1024*1024){showMessage("File too large","Please choose a payment screenshot smaller than 2 MB.");e.target.value="";return}
+ const reader=new FileReader();reader.onload=()=>{paymentScreenshotData=reader.result;$("paymentScreenshotPreview").innerHTML=`<img src="${paymentScreenshotData}" alt="Payment screenshot preview" style="max-width:180px;max-height:180px;object-fit:contain;border:1px solid var(--line);border-radius:10px;margin-top:8px">`};reader.readAsDataURL(f);
+};
+
+document.querySelectorAll("[data-copy-phone]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText("09484886543");b.textContent="Copied 09484886543!";setTimeout(()=>b.textContent="Copy 09484886543",1800)}catch(e){showMessage("Copy phone number","Please copy this number manually: 09484886543")}});
+updatePaymentDetails();
+$("placeOrder").onclick=()=>{let items=cart.map(line=>{let p=products.find(p=>Number(p.id)===Number(line.productId));return p?{name:p.name,qty:line.qty,price:p.price+(line.extra||0),basePrice:p.price,options:line.choices||[]}:null}).filter(Boolean);if(!items.length){alert("Your cart is empty.");return}let form=$("checkoutForm");if(!form.reportValidity())return;for(const p of products){let ordered=cart.filter(x=>Number(x.productId)===Number(p.id)).reduce((n,x)=>n+x.qty,0);if(p.stock!==null&&p.stock!==undefined&&ordered>p.stock){showMessage("Insufficient stock",`${p.name} has only ${p.stock} left. Please update the cart.`);return}}let subtotal=items.reduce((s,p)=>s+p.qty*p.price,0);let o={code:"TK"+Date.now().toString().slice(-6),date:new Date().toISOString(),items,subtotal,total:subtotal,customerName:$("customerName").value.trim(),customerPhone:$("customerPhone").value.trim(),customerAddress:$("customerAddress").value.trim(),latitude:$("customerLatitude").value,longitude:$("customerLongitude").value,notes:$("orderNotes").value.trim(),paymentMethod:$("paymentMethod").value,paymentReference:$("paymentMethod").value==="COD"?"Not required":$("paymentReference").value.trim(),paymentScreenshot:$("paymentMethod").value==="COD"?"":paymentScreenshotData,status:$("paymentMethod").value==="COD"?"COD — collect on delivery":"Verifying payment"};orders.unshift(o);for(const p of products){let ordered=cart.filter(x=>Number(x.productId)===Number(p.id)).reduce((n,x)=>n+x.qty,0);if(ordered&&p.stock!==null&&p.stock!==undefined){p.stock=Math.max(0,p.stock-ordered);if(p.stock===0)p.available=false}}cart=[];paymentScreenshotData="";$("paymentScreenshot").value="";$("paymentScreenshotPreview").innerHTML="";save();render();$("cartDialog").close();showReceipt(o)};
+function showReceipt(o){if(!o)return;const subtotal=Number(o.subtotal??o.items.reduce((n,i)=>n+Number(i.qty||0)*Number(i.price||0),0));$("receiptContent").innerHTML=`<div style="font-family:monospace;color:#111"><h2 style="text-align:center;margin:0">TEAKAP MILKTEA SHOP</h2><p style="text-align:center;margin:2px">Mabalacat</p><hr><p>Order: ${esc(o.code)}<br>Date: ${new Date(o.date).toLocaleString()}<br>Name: ${esc(o.customerName||"")}<br>Phone: ${esc(o.customerPhone||"")}<br>Address: ${esc(o.customerAddress||"")}<br>GPS: ${o.latitude&&o.longitude?`https://www.google.com/maps?q=${encodeURIComponent(o.latitude+","+o.longitude)}`:"Not provided"}</p><hr>${o.items.map(i=>`<p>${esc(i.name)} x${i.qty} <span style="float:right">${money(i.qty*i.price)}</span></p>`).join("")}<hr><p>Subtotal <span style="float:right">${money(subtotal)}</span></p><p>Delivery fee <span style="float:right">${money(Number(o.deliveryFee||0))}</span></p><h3>TOTAL <span style="float:right">${money(subtotal+Number(o.deliveryFee||0))}</span></h3><hr><p>Payment: ${esc(o.paymentMethod==="GCash"?"GCash (Fast Delivery)":o.paymentMethod==="Maya"?"Maya (Fast Delivery)":o.paymentMethod==="COD"?"COD (Slow Delivery)":o.paymentMethod||"")}<br>Reference: ${esc(o.paymentReference||"Not required")}</p><p style="text-align:center">Thank you for ordering!</p></div>`;$("receiptDialog").showModal()}
+$("closeReceipt").onclick=()=>$("receiptDialog").close();
+$("printReceipt").onclick=()=>{let w=window.open("","_blank","width=380,height=650");if(!w){alert("Please allow pop-ups to print the receipt.");return}w.document.write(`<html><head><title>Tea Kap Receipt</title><style>body{font:12px monospace;width:280px;margin:12px;color:#000}p{line-height:1.45}h2{text-align:center;font-size:17px}
+/* Screenshot-inspired menu manager */
+.menu-manager{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:12px 0 18px;color:#171717}
+.menu-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #ddd;background:#fff;position:sticky;top:0;z-index:2}
+.menu-tab{background:#fff;color:#555;border-radius:0;padding:16px 8px;border-bottom:3px solid transparent;font-weight:600}
+.menu-tab.active{color:#075c43;border-bottom-color:#087c5b}
+.menu-filterbar{display:flex;gap:10px;padding:16px;flex-wrap:wrap}
+.menu-filterbar select{border:1px solid #c9c9c9;border-radius:28px;background:#fff;padding:11px 15px;min-width:140px;color:#444}
+.menu-category{padding:8px 16px 12px}
+.menu-category-head{display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:800;padding:12px 0;cursor:pointer}
+.menu-category-items{display:grid;gap:10px}
+.menu-item-row{border:1px solid #d8d8d8;border-radius:20px;padding:12px;display:flex;gap:14px;align-items:center;background:#fff;min-width:0}
+.menu-thumb{width:98px;height:98px;border-radius:16px;background:#f5f5f5;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+.menu-thumb img{width:100%;height:100%;object-fit:cover}
+.menu-item-info{min-width:0;flex:1}
+.menu-item-name{font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#222}
+.menu-item-price{font-size:16px;color:#444;margin-top:2px}
+.dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.stat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px}.stat-card small{display:block;color:var(--muted)}.stat-card strong{font-size:24px;color:var(--deep)}.owner-account{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.dashboard-stats{grid-template-columns:1fr 1fr}.dashboard-stats .stat-card:last-child{grid-column:1/-1}}
+.menu-item-meta{font-size:12px;color:#9a5145;background:#fff0ed;border:1px solid #f2d3cc;border-radius:9px;padding:5px 9px;display:inline-block;margin-top:8px}
+.availability-switch{position:relative;width:68px;height:38px;border:0;border-radius:30px;padding:0;background:#bfc1c3;flex-shrink:0;transition:background .18s}
+.availability-switch:after{content:"";position:absolute;left:4px;top:4px;width:30px;height:30px;border-radius:50%;background:white;transition:transform .18s;box-shadow:0 1px 3px #0002}
+.availability-switch.on{background:#08ad62}.availability-switch.on:after{transform:translateX(30px)}
+.menu-fab{position:sticky;bottom:12px;display:flex;justify-content:flex-end;padding:8px 14px;z-index:1;pointer-events:none}.menu-fab button{pointer-events:auto;background:#005b43;color:white;border-radius:32px;padding:16px 24px;font-size:20px;box-shadow:0 4px 14px #0002}
+.option-group-card{border:1px solid #ddd;border-radius:16px;padding:14px;margin:10px 0;background:#fff}
+.option-chip{display:inline-block;border-radius:20px;background:#edf7f2;color:#075c43;padding:4px 9px;font-size:12px;margin:4px 4px 0 0}
+.option-choice{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee}
+.option-choice:last-child{border-bottom:0}
+@media(max-width:520px){.menu-item-row{gap:10px;padding:10px}.menu-thumb{width:82px;height:82px}.menu-item-name{font-size:15px}.availability-switch{width:62px;height:35px}.availability-switch:after{width:27px;height:27px}.availability-switch.on:after{transform:translateX(27px)}}
+
+
+/* Customer menu inspired by the reference screenshots */
+.customer-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;margin:18px 0 24px}
+.customer-toolbar select,.customer-toolbar input{height:48px;border:1px solid #cfcfcf;border-radius:28px;background:#fff;padding:0 16px;color:#444;min-width:0;width:100%}
+.customer-toolbar .search-wrap{position:relative;min-width:0}.customer-toolbar .search-wrap input{padding-right:42px}.customer-toolbar .search-wrap:after{content:'⌕';position:absolute;right:15px;top:4px;font-size:27px;color:#555;pointer-events:none}
+.best-seller-heading{font-size:24px;font-weight:850;margin:18px 0 14px}.best-seller-grid .product{border:0;border-radius:18px;box-shadow:none;background:#fff}.best-seller-grid .photo{border-radius:18px;height:clamp(150px,39vw,235px);position:relative}.best-seller-grid .pbody{padding:10px 2px}.best-seller-grid .pbody h3{font-size:16px;font-weight:550;line-height:1.3;min-height:40px}.best-seller-grid .desc{display:none}.best-seller-grid .price{font-size:19px;color:#171717;margin:5px 0 10px}.best-seller-grid .add{width:42px;height:42px;padding:0;border-radius:50%;background:#079b61;font-size:25px;line-height:1;float:right;margin-top:-52px;position:relative;box-shadow:0 2px 5px #0002}.best-seller-grid .product{min-width:0}.best-seller-grid .pbody{min-height:100px}.best-seller-grid .sold{margin-top:12px}
+/* B1G1 category uses the single-row product list from the reference */
+#products.single-list{display:flex;flex-direction:column;gap:0}
+#products.single-list .product{display:flex;align-items:center;gap:14px;border:0;border-bottom:1px solid #e7e7e7;border-radius:0;box-shadow:none;padding:12px 0;background:#fff}
+#products.single-list .photo{width:120px;height:120px;flex:0 0 120px;border-radius:16px}
+#products.single-list .pbody{padding:4px 0;flex:1;min-width:0;position:relative;padding-right:48px}
+#products.single-list .pbody h3{font-size:17px;font-weight:500}
+#products.single-list .desc{min-height:0;margin:3px 0;color:#777}
+#products.single-list .price{font-size:18px;margin:7px 0;color:#171717}
+#products.single-list .add{position:absolute;right:0;bottom:8px;width:42px;height:42px;border-radius:50%;padding:0;background:#079b61;font-size:24px}
+#productOptionsDialog{width:min(560px,calc(100% - 20px));max-height:90vh;overflow:auto}
+#productOptionsDialog .product-detail-photo{width:calc(100% + 40px);margin:-20px -20px 16px;height:230px;object-fit:cover;display:block}
+#productOptionsDialog .product-detail-price{font-size:22px;font-weight:850;color:#d66a20;margin:5px 0 14px}
+#productOptionsContent{max-height:52vh;overflow:auto}
+@media(max-width:520px){#products.single-list .photo{width:100px;height:100px;flex-basis:100px}#products.single-list .product{gap:12px}#products.single-list .pbody h3{font-size:15px}#products.single-list .desc{font-size:12px}#productOptionsDialog .product-detail-photo{height:210px}}
+.menu-section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px}.menu-section-title h2{margin:0;font-size:22px}
+@media(max-width:600px){.customer-toolbar{grid-template-columns:minmax(0,1fr) auto;gap:8px}.customer-toolbar select{grid-column:1/-1}.customer-toolbar input{font-size:14px}.best-seller-heading{font-size:23px}.best-seller-grid{gap:12px}.best-seller-grid .pbody h3{font-size:15px}}
+
+</style></head><body>${$("receiptContent").innerHTML}</body></html>`);w.document.close();w.focus();w.print()};
+function previewImageFile(inputId,previewId){$(inputId).onchange=()=>{let f=$(inputId).files&&$(inputId).files[0];if(!f)return;if(!f.type.startsWith("image/")){alert("Please choose an image file.");$(inputId).value="";return}if(f.size>1800000){alert("Please choose an image smaller than 1.8 MB.");$(inputId).value="";return}let reader=new FileReader();reader.onload=()=>$(previewId).src=reader.result;reader.readAsDataURL(f)}}
+previewImageFile("logoUpload","logoPreview");previewImageFile("bannerUpload","bannerPreview");
+$("saveBrandAssets").onclick=()=>{let logo=$("logoPreview").src,banner=$("bannerPreview").src;try{if($("logoUpload").files[0])shopLogoData=logo.startsWith("data:")?logo:"";if($("bannerUpload").files[0])shopBannerData=banner.startsWith("data:")?banner:"";localStorage.setItem("teakap_shop_logo",shopLogoData);localStorage.setItem("teakap_shop_banner",shopBannerData);applyBrandAssets();alert("Logo and banner saved in this browser.")}catch(e){alert("Could not save these images. Please use smaller image files.")}};
+
+
+function googleMapsUrl(lat,lon){return "https://www.google.com/maps?q="+encodeURIComponent(lat+","+lon)}
+function customerAddressToCopy(){
+ return $("customerAddress").value.trim();
+}
+$("getLocationBtn").onclick=()=>{
+ const status=$("locationStatus"),btn=$("getLocationBtn");
+ if(!navigator.geolocation){status.textContent="GPS is not supported by this browser. Please enter the address manually.";return}
+ status.textContent="Getting your location…";btn.disabled=true;
+ navigator.geolocation.getCurrentPosition(pos=>{
+  const lat=pos.coords.latitude.toFixed(6),lon=pos.coords.longitude.toFixed(6);
+  $("customerLatitude").value=lat;$("customerLongitude").value=lon;
+  const link=googleMapsUrl(lat,lon);$("openMapLink").href=link;$("openMapLink").hidden=false;
+  $("copyRiderBtn").disabled=false;
+  status.textContent="GPS pin saved: "+lat+", "+lon+". Tap Open in Google Maps to check the pin.";
+  btn.disabled=false;
+ },err=>{
+  status.textContent=err.code===1?"Location permission was denied. Enable location access or enter the address manually.":"Could not get GPS location. Check your device location setting and try again.";
+  btn.disabled=false;
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+};
+$("copyRiderBtn").onclick=async()=>{
+ const details=customerAddressToCopy();
+ try{await navigator.clipboard.writeText(details);showMessage("Address copied","The customer delivery address has been copied.");}
+ catch(e){showMessage("Copy address",details);}
+};
+$("customerAddress").addEventListener("input",()=>{if($("customerLatitude").value)$("copyRiderBtn").disabled=false});
+
+$("trackBtn").onclick=()=>{$("tracking").textContent=orders.length?`Your latest order ${orders[0].code} has been received. Please contact Tea Kap for an order update.`:"No order found on this device yet."};
+function showMessage(t,b){$("messageTitle").textContent=t;$("messageBody").textContent=b;$("messageDialog").showModal()}$("messageOk").onclick=()=>$("messageDialog").close();
+applyBrandAssets();
+render();
+if(supabaseClient){
+ supabaseClient.auth.getSession().then(async({data})=>{const user=data.session?.user;if(user){if(await checkOwnerAccess(user))showOwnerDashboard(user);else await supabaseClient.auth.signOut()}});
+ supabaseClient.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT")showCustomerShop()});
+}
+</script></body></html>
